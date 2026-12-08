@@ -227,7 +227,7 @@ type ComposeAgentX509SVIDRequest struct {
 	SpiffeId string `protobuf:"bytes,2,opt,name=spiffe_id,json=spiffeId,proto3" json:"spiffe_id,omitempty"`
 	// PKIX encoded public key of the agent.
 	PublicKey []byte `protobuf:"bytes,3,opt,name=public_key,json=publicKey,proto3" json:"public_key,omitempty"`
-	// The attested node (agent) on whose behalf the X509-SVID is minted.
+	// The agent on whose behalf the X509-SVID is minted.
 	Agent         *Agent `protobuf:"bytes,4,opt,name=agent,proto3" json:"agent,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -351,7 +351,7 @@ type ComposeWorkloadX509SVIDRequest struct {
 	SpiffeId string `protobuf:"bytes,2,opt,name=spiffe_id,json=spiffeId,proto3" json:"spiffe_id,omitempty"`
 	// PKIX encoded public key of the workload.
 	PublicKey []byte `protobuf:"bytes,3,opt,name=public_key,json=publicKey,proto3" json:"public_key,omitempty"`
-	// The attested node (agent) on whose behalf the X509-SVID is minted.
+	// The agent on whose behalf the X509-SVID is minted.
 	// Unset when the X509-SVID is not minted on behalf of an agent.
 	Agent         *Agent `protobuf:"bytes,4,opt,name=agent,proto3" json:"agent,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -474,7 +474,7 @@ type ComposeWorkloadJWTSVIDRequest struct {
 	Attributes *JWTSVIDAttributes `protobuf:"bytes,1,opt,name=attributes,proto3" json:"attributes,omitempty"`
 	// The SPIFFE ID of the workload.
 	SpiffeId string `protobuf:"bytes,2,opt,name=spiffe_id,json=spiffeId,proto3" json:"spiffe_id,omitempty"`
-	// The attested node (agent) on whose behalf the JWT-SVID is minted.
+	// The agent on whose behalf the JWT-SVID is minted.
 	// Unset when the JWT-SVID is not minted on behalf of an agent.
 	Agent         *Agent `protobuf:"bytes,3,opt,name=agent,proto3" json:"agent,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -1014,9 +1014,9 @@ func (x *JWTSVIDAttributes) GetClaims() *structpb.Struct {
 
 type Agent struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The SPIFFE ID of the attested node.
+	// The SPIFFE ID of the agent.
 	SpiffeId string `protobuf:"bytes,1,opt,name=spiffe_id,json=spiffeId,proto3" json:"spiffe_id,omitempty"`
-	// The selectors of the attested node.
+	// The selectors of the agent.
 	Selectors     []*Selector `protobuf:"bytes,2,rep,name=selectors,proto3" json:"selectors,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
