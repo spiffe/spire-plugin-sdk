@@ -1,0 +1,137 @@
+syntax = "proto3";
+
+package spire.plugin.server.externalx509svidissuer.v1;
+
+option go_package = "github.com/spiffe/spire-plugin-sdk/proto/spire/plugin/server/externalx509svidissuer/v1;externalx509svidissuerv1";
+
+import "google/protobuf/timestamp.proto";
+
+service ExternalX509SVIDIssuer {
+    // Issues one X.509-SVID leaf certificate from the authorized profile and the
+    // exact authority version selected by SPIRE. The plugin may reject a request,
+    // but must not silently change the profile or substitute another version.
+    // Errors must not disclose credentials or full request contents.
+    rpc IssueX509SVID(IssueX509SVIDRequest) returns (IssueX509SVIDResponse);
+
+    // Streams complete, immutable authority versions supported by this plugin.
+    // Each new stream must include every version still supported for signing.
+    // Stream termination makes the authority session unavailable to SPIRE; the
+    // caller cancels its context to end the stream. Keep the stream open across
+    // transient provider errors when possible.
+    rpc SubscribeAuthoritySnapshots(SubscribeAuthoritySnapshotsRequest)
+        returns (stream AuthoritySnapshot);
+}
+
+message IssueX509SVIDRequest {
+    // Required DER-encoded PKCS#10 CSR. Its signature proves possession of the
+    // key only; CSR names and extensions are not authorization inputs.
+    bytes csr = 1;
+    // Required profile authorized by SPIRE; it is authoritative for certificate
+    // contents. The plugin must reject unsupported values, not silently rewrite
+    // or omit them.
+    X509SVIDProfile profile = 2;
+    // Required opaque, immutable authority version selected by SPIRE. The plugin
+    // must use this exact version or return an error.
+    string authority_version = 3;
+}
+
+message IssueX509SVIDResponse {
+    // Required DER-encoded, non-CA leaf certificate matching the authorized
+    // profile and CSR public key. The serial number and signature algorithm are
+    // provider-selected, subject to SPIRE's certificate validation and policy.
+    bytes leaf_certificate = 1;
+    // DER-encoded certificates in leaf-issuer-to-root order, excluding both the
+    // leaf certificate and trust root. Must form one advertised authority path;
+    // no duplicate, unused, or unadvertised certificates.
+    repeated bytes intermediates = 2;
+    // Must exactly equal the request's authority_version. The plugin must not
+    // silently substitute its current or newest version.
+    string authority_version = 3;
+}
+
+message X509SVIDProfile {
+    reserved 1;
+    reserved "type";
+    // Exactly one canonical, authorized SPIFFE ID with a non-root path. It is
+    // the sole URI SAN in the issued certificate.
+    string spiffe_id = 2;
+    // Required DER-encoded SubjectPublicKeyInfo (SPKI), matching the CSR public
+    // key and issued leaf public key.
+    bytes public_key = 3;
+    // Required DER-encoded X.509 RDNSequence. Preserve the supplied encoding; an
+    // empty subject is represented by an encoded empty sequence.
+    bytes subject = 4;
+    // DNS subject alternative names. IP and email SANs are not represented. The
+    // SAN extension must be critical when subject is empty.
+    repeated string dns_names = 5;
+    // Must include DIGITAL_SIGNATURE without duplicate values. KEY_ENCIPHERMENT
+    // and KEY_AGREEMENT are optional; certificate and CRL signing usages are not
+    // allowed. The issued keyUsage extension is critical.
+    repeated X509KeyUsage key_usages = 6;
+    // Optional. If present, may contain only distinct SERVER_AUTH and CLIENT_AUTH
+    // values.
+    repeated X509ExtendedKeyUsage extended_key_usages = 7;
+    // Requested DER extension values and criticality. OIDs must be unique and
+    // must not override SAN, keyUsage, extendedKeyUsage, or basicConstraints.
+    // An issuer may add subject/authority key identifiers, authority information
+    // access, CRL distribution points, or certificate policies, subject to path
+    // validation. Other additions require explicit profile authorization. Any
+    // extension requested by the profile must match its value and criticality.
+    repeated X509Extension extra_extensions = 8;
+    // Required UTC validity bounds, normalized to whole seconds. The issued
+    // certificate may have a shorter validity period, but must be currently
+    // valid and stay within these bounds; no implicit backdating or extension.
+    // not_after must be later than not_before.
+    google.protobuf.Timestamp not_before = 9;
+    google.protobuf.Timestamp not_after = 10;
+}
+
+enum X509KeyUsage {
+    // Not valid in a profile.
+    X509_KEY_USAGE_UNSPECIFIED = 0;
+    X509_KEY_USAGE_DIGITAL_SIGNATURE = 1;
+    X509_KEY_USAGE_KEY_ENCIPHERMENT = 2;
+    X509_KEY_USAGE_KEY_AGREEMENT = 3;
+}
+
+enum X509ExtendedKeyUsage {
+    // Not valid in a profile.
+    X509_EXTENDED_KEY_USAGE_UNSPECIFIED = 0;
+    X509_EXTENDED_KEY_USAGE_SERVER_AUTH = 1;
+    X509_EXTENDED_KEY_USAGE_CLIENT_AUTH = 2;
+}
+
+message X509Extension {
+    // Required unique dotted-decimal OID.
+    string oid = 1;
+    // Required DER-encoded extension value.
+    bytes value = 2;
+    // Criticality of the requested extension.
+    bool critical = 3;
+}
+
+message SubscribeAuthoritySnapshotsRequest {
+}
+
+message AuthoritySnapshot {
+    // Required opaque version. Reuse with different ordered certificate content
+    // is invalid; versions are not sortable sequence numbers.
+    string authority_version = 1;
+    // Complete description of this version only; this is not a patch and does
+    // not revoke or replace other retained versions. Changing this version's
+    // ordered certificate content is invalid; changing published_at does not
+    // define a new authority version. At least one complete authority chain is
+    // required.
+    repeated AuthorityChain authority_chains = 2;
+    // Required informational UTC timestamp. It does not activate the version or
+    // define its identity.
+    google.protobuf.Timestamp published_at = 3;
+}
+
+message AuthorityChain {
+    // Required DER-encoded trust root CA certificate.
+    bytes root = 1;
+    // DER-encoded intermediates in root-to-issuer order, excluding the root;
+    // empty when the issuer is the root itself.
+    repeated bytes intermediates = 2;
+}
