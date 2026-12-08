@@ -228,8 +228,7 @@ type ComposeAgentX509SVIDRequest struct {
 	// PKIX encoded public key of the agent.
 	PublicKey []byte `protobuf:"bytes,3,opt,name=public_key,json=publicKey,proto3" json:"public_key,omitempty"`
 	// The attested node (agent) on whose behalf the X509-SVID is minted.
-	// Unset when the X509-SVID is not minted on behalf of an agent.
-	AttestedNode  *AttestedNode `protobuf:"bytes,4,opt,name=attested_node,json=attestedNode,proto3" json:"attested_node,omitempty"`
+	Agent         *Agent `protobuf:"bytes,4,opt,name=agent,proto3" json:"agent,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -285,9 +284,9 @@ func (x *ComposeAgentX509SVIDRequest) GetPublicKey() []byte {
 	return nil
 }
 
-func (x *ComposeAgentX509SVIDRequest) GetAttestedNode() *AttestedNode {
+func (x *ComposeAgentX509SVIDRequest) GetAgent() *Agent {
 	if x != nil {
-		return x.AttestedNode
+		return x.Agent
 	}
 	return nil
 }
@@ -354,7 +353,7 @@ type ComposeWorkloadX509SVIDRequest struct {
 	PublicKey []byte `protobuf:"bytes,3,opt,name=public_key,json=publicKey,proto3" json:"public_key,omitempty"`
 	// The attested node (agent) on whose behalf the X509-SVID is minted.
 	// Unset when the X509-SVID is not minted on behalf of an agent.
-	AttestedNode  *AttestedNode `protobuf:"bytes,4,opt,name=attested_node,json=attestedNode,proto3" json:"attested_node,omitempty"`
+	Agent         *Agent `protobuf:"bytes,4,opt,name=agent,proto3" json:"agent,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -410,9 +409,9 @@ func (x *ComposeWorkloadX509SVIDRequest) GetPublicKey() []byte {
 	return nil
 }
 
-func (x *ComposeWorkloadX509SVIDRequest) GetAttestedNode() *AttestedNode {
+func (x *ComposeWorkloadX509SVIDRequest) GetAgent() *Agent {
 	if x != nil {
-		return x.AttestedNode
+		return x.Agent
 	}
 	return nil
 }
@@ -477,7 +476,7 @@ type ComposeWorkloadJWTSVIDRequest struct {
 	SpiffeId string `protobuf:"bytes,2,opt,name=spiffe_id,json=spiffeId,proto3" json:"spiffe_id,omitempty"`
 	// The attested node (agent) on whose behalf the JWT-SVID is minted.
 	// Unset when the JWT-SVID is not minted on behalf of an agent.
-	AttestedNode  *AttestedNode `protobuf:"bytes,3,opt,name=attested_node,json=attestedNode,proto3" json:"attested_node,omitempty"`
+	Agent         *Agent `protobuf:"bytes,3,opt,name=agent,proto3" json:"agent,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -526,9 +525,9 @@ func (x *ComposeWorkloadJWTSVIDRequest) GetSpiffeId() string {
 	return ""
 }
 
-func (x *ComposeWorkloadJWTSVIDRequest) GetAttestedNode() *AttestedNode {
+func (x *ComposeWorkloadJWTSVIDRequest) GetAgent() *Agent {
 	if x != nil {
-		return x.AttestedNode
+		return x.Agent
 	}
 	return nil
 }
@@ -1013,7 +1012,7 @@ func (x *JWTSVIDAttributes) GetClaims() *structpb.Struct {
 	return nil
 }
 
-type AttestedNode struct {
+type Agent struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The SPIFFE ID of the attested node.
 	SpiffeId string `protobuf:"bytes,1,opt,name=spiffe_id,json=spiffeId,proto3" json:"spiffe_id,omitempty"`
@@ -1023,20 +1022,20 @@ type AttestedNode struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *AttestedNode) Reset() {
-	*x = AttestedNode{}
+func (x *Agent) Reset() {
+	*x = Agent{}
 	mi := &file_spire_plugin_server_credentialcomposer_v1_credentialcomposer_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *AttestedNode) String() string {
+func (x *Agent) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*AttestedNode) ProtoMessage() {}
+func (*Agent) ProtoMessage() {}
 
-func (x *AttestedNode) ProtoReflect() protoreflect.Message {
+func (x *Agent) ProtoReflect() protoreflect.Message {
 	mi := &file_spire_plugin_server_credentialcomposer_v1_credentialcomposer_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -1048,19 +1047,19 @@ func (x *AttestedNode) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use AttestedNode.ProtoReflect.Descriptor instead.
-func (*AttestedNode) Descriptor() ([]byte, []int) {
+// Deprecated: Use Agent.ProtoReflect.Descriptor instead.
+func (*Agent) Descriptor() ([]byte, []int) {
 	return file_spire_plugin_server_credentialcomposer_v1_credentialcomposer_proto_rawDescGZIP(), []int{16}
 }
 
-func (x *AttestedNode) GetSpiffeId() string {
+func (x *Agent) GetSpiffeId() string {
 	if x != nil {
 		return x.SpiffeId
 	}
 	return ""
 }
 
-func (x *AttestedNode) GetSelectors() []*Selector {
+func (x *Agent) GetSelectors() []*Selector {
 	if x != nil {
 		return x.Selectors
 	}
@@ -1141,37 +1140,37 @@ const file_spire_plugin_server_credentialcomposer_v1_credentialcomposer_proto_ra
 	"\x1dComposeServerX509SVIDResponse\x12]\n" +
 	"\n" +
 	"attributes\x18\x01 \x01(\v2=.spire.plugin.server.credentialcomposer.v1.X509SVIDAttributesR\n" +
-	"attributes\"\x96\x02\n" +
+	"attributes\"\x80\x02\n" +
 	"\x1bComposeAgentX509SVIDRequest\x12]\n" +
 	"\n" +
 	"attributes\x18\x01 \x01(\v2=.spire.plugin.server.credentialcomposer.v1.X509SVIDAttributesR\n" +
 	"attributes\x12\x1b\n" +
 	"\tspiffe_id\x18\x02 \x01(\tR\bspiffeId\x12\x1d\n" +
 	"\n" +
-	"public_key\x18\x03 \x01(\fR\tpublicKey\x12\\\n" +
-	"\rattested_node\x18\x04 \x01(\v27.spire.plugin.server.credentialcomposer.v1.AttestedNodeR\fattestedNode\"}\n" +
+	"public_key\x18\x03 \x01(\fR\tpublicKey\x12F\n" +
+	"\x05agent\x18\x04 \x01(\v20.spire.plugin.server.credentialcomposer.v1.AgentR\x05agent\"}\n" +
 	"\x1cComposeAgentX509SVIDResponse\x12]\n" +
 	"\n" +
 	"attributes\x18\x01 \x01(\v2=.spire.plugin.server.credentialcomposer.v1.X509SVIDAttributesR\n" +
-	"attributes\"\x99\x02\n" +
+	"attributes\"\x83\x02\n" +
 	"\x1eComposeWorkloadX509SVIDRequest\x12]\n" +
 	"\n" +
 	"attributes\x18\x01 \x01(\v2=.spire.plugin.server.credentialcomposer.v1.X509SVIDAttributesR\n" +
 	"attributes\x12\x1b\n" +
 	"\tspiffe_id\x18\x02 \x01(\tR\bspiffeId\x12\x1d\n" +
 	"\n" +
-	"public_key\x18\x03 \x01(\fR\tpublicKey\x12\\\n" +
-	"\rattested_node\x18\x04 \x01(\v27.spire.plugin.server.credentialcomposer.v1.AttestedNodeR\fattestedNode\"\x80\x01\n" +
+	"public_key\x18\x03 \x01(\fR\tpublicKey\x12F\n" +
+	"\x05agent\x18\x04 \x01(\v20.spire.plugin.server.credentialcomposer.v1.AgentR\x05agent\"\x80\x01\n" +
 	"\x1fComposeWorkloadX509SVIDResponse\x12]\n" +
 	"\n" +
 	"attributes\x18\x01 \x01(\v2=.spire.plugin.server.credentialcomposer.v1.X509SVIDAttributesR\n" +
-	"attributes\"\xf8\x01\n" +
+	"attributes\"\xe2\x01\n" +
 	"\x1dComposeWorkloadJWTSVIDRequest\x12\\\n" +
 	"\n" +
 	"attributes\x18\x01 \x01(\v2<.spire.plugin.server.credentialcomposer.v1.JWTSVIDAttributesR\n" +
 	"attributes\x12\x1b\n" +
-	"\tspiffe_id\x18\x02 \x01(\tR\bspiffeId\x12\\\n" +
-	"\rattested_node\x18\x03 \x01(\v27.spire.plugin.server.credentialcomposer.v1.AttestedNodeR\fattestedNode\"~\n" +
+	"\tspiffe_id\x18\x02 \x01(\tR\bspiffeId\x12F\n" +
+	"\x05agent\x18\x03 \x01(\v20.spire.plugin.server.credentialcomposer.v1.AgentR\x05agent\"~\n" +
 	"\x1eComposeWorkloadJWTSVIDResponse\x12\\\n" +
 	"\n" +
 	"attributes\x18\x01 \x01(\v2<.spire.plugin.server.credentialcomposer.v1.JWTSVIDAttributesR\n" +
@@ -1207,8 +1206,8 @@ const file_spire_plugin_server_credentialcomposer_v1_credentialcomposer_proto_ra
 	"\x03oid\x18\x01 \x01(\tR\x03oid\x12!\n" +
 	"\fstring_value\x18\x02 \x01(\tR\vstringValue\"D\n" +
 	"\x11JWTSVIDAttributes\x12/\n" +
-	"\x06claims\x18\x01 \x01(\v2\x17.google.protobuf.StructR\x06claims\"~\n" +
-	"\fAttestedNode\x12\x1b\n" +
+	"\x06claims\x18\x01 \x01(\v2\x17.google.protobuf.StructR\x06claims\"w\n" +
+	"\x05Agent\x12\x1b\n" +
 	"\tspiffe_id\x18\x01 \x01(\tR\bspiffeId\x12Q\n" +
 	"\tselectors\x18\x02 \x03(\v23.spire.plugin.server.credentialcomposer.v1.SelectorR\tselectors\"4\n" +
 	"\bSelector\x12\x12\n" +
@@ -1251,7 +1250,7 @@ var file_spire_plugin_server_credentialcomposer_v1_credentialcomposer_proto_goTy
 	(*DistinguishedName)(nil),               // 13: spire.plugin.server.credentialcomposer.v1.DistinguishedName
 	(*AttributeTypeAndValue)(nil),           // 14: spire.plugin.server.credentialcomposer.v1.AttributeTypeAndValue
 	(*JWTSVIDAttributes)(nil),               // 15: spire.plugin.server.credentialcomposer.v1.JWTSVIDAttributes
-	(*AttestedNode)(nil),                    // 16: spire.plugin.server.credentialcomposer.v1.AttestedNode
+	(*Agent)(nil),                           // 16: spire.plugin.server.credentialcomposer.v1.Agent
 	(*Selector)(nil),                        // 17: spire.plugin.server.credentialcomposer.v1.Selector
 	(*structpb.Struct)(nil),                 // 18: google.protobuf.Struct
 }
@@ -1261,13 +1260,13 @@ var file_spire_plugin_server_credentialcomposer_v1_credentialcomposer_proto_depI
 	11, // 2: spire.plugin.server.credentialcomposer.v1.ComposeServerX509SVIDRequest.attributes:type_name -> spire.plugin.server.credentialcomposer.v1.X509SVIDAttributes
 	11, // 3: spire.plugin.server.credentialcomposer.v1.ComposeServerX509SVIDResponse.attributes:type_name -> spire.plugin.server.credentialcomposer.v1.X509SVIDAttributes
 	11, // 4: spire.plugin.server.credentialcomposer.v1.ComposeAgentX509SVIDRequest.attributes:type_name -> spire.plugin.server.credentialcomposer.v1.X509SVIDAttributes
-	16, // 5: spire.plugin.server.credentialcomposer.v1.ComposeAgentX509SVIDRequest.attested_node:type_name -> spire.plugin.server.credentialcomposer.v1.AttestedNode
+	16, // 5: spire.plugin.server.credentialcomposer.v1.ComposeAgentX509SVIDRequest.agent:type_name -> spire.plugin.server.credentialcomposer.v1.Agent
 	11, // 6: spire.plugin.server.credentialcomposer.v1.ComposeAgentX509SVIDResponse.attributes:type_name -> spire.plugin.server.credentialcomposer.v1.X509SVIDAttributes
 	11, // 7: spire.plugin.server.credentialcomposer.v1.ComposeWorkloadX509SVIDRequest.attributes:type_name -> spire.plugin.server.credentialcomposer.v1.X509SVIDAttributes
-	16, // 8: spire.plugin.server.credentialcomposer.v1.ComposeWorkloadX509SVIDRequest.attested_node:type_name -> spire.plugin.server.credentialcomposer.v1.AttestedNode
+	16, // 8: spire.plugin.server.credentialcomposer.v1.ComposeWorkloadX509SVIDRequest.agent:type_name -> spire.plugin.server.credentialcomposer.v1.Agent
 	11, // 9: spire.plugin.server.credentialcomposer.v1.ComposeWorkloadX509SVIDResponse.attributes:type_name -> spire.plugin.server.credentialcomposer.v1.X509SVIDAttributes
 	15, // 10: spire.plugin.server.credentialcomposer.v1.ComposeWorkloadJWTSVIDRequest.attributes:type_name -> spire.plugin.server.credentialcomposer.v1.JWTSVIDAttributes
-	16, // 11: spire.plugin.server.credentialcomposer.v1.ComposeWorkloadJWTSVIDRequest.attested_node:type_name -> spire.plugin.server.credentialcomposer.v1.AttestedNode
+	16, // 11: spire.plugin.server.credentialcomposer.v1.ComposeWorkloadJWTSVIDRequest.agent:type_name -> spire.plugin.server.credentialcomposer.v1.Agent
 	15, // 12: spire.plugin.server.credentialcomposer.v1.ComposeWorkloadJWTSVIDResponse.attributes:type_name -> spire.plugin.server.credentialcomposer.v1.JWTSVIDAttributes
 	13, // 13: spire.plugin.server.credentialcomposer.v1.X509CAAttributes.subject:type_name -> spire.plugin.server.credentialcomposer.v1.DistinguishedName
 	12, // 14: spire.plugin.server.credentialcomposer.v1.X509CAAttributes.extra_extensions:type_name -> spire.plugin.server.credentialcomposer.v1.X509Extension
@@ -1275,7 +1274,7 @@ var file_spire_plugin_server_credentialcomposer_v1_credentialcomposer_proto_depI
 	12, // 16: spire.plugin.server.credentialcomposer.v1.X509SVIDAttributes.extra_extensions:type_name -> spire.plugin.server.credentialcomposer.v1.X509Extension
 	14, // 17: spire.plugin.server.credentialcomposer.v1.DistinguishedName.extra_names:type_name -> spire.plugin.server.credentialcomposer.v1.AttributeTypeAndValue
 	18, // 18: spire.plugin.server.credentialcomposer.v1.JWTSVIDAttributes.claims:type_name -> google.protobuf.Struct
-	17, // 19: spire.plugin.server.credentialcomposer.v1.AttestedNode.selectors:type_name -> spire.plugin.server.credentialcomposer.v1.Selector
+	17, // 19: spire.plugin.server.credentialcomposer.v1.Agent.selectors:type_name -> spire.plugin.server.credentialcomposer.v1.Selector
 	0,  // 20: spire.plugin.server.credentialcomposer.v1.CredentialComposer.ComposeServerX509CA:input_type -> spire.plugin.server.credentialcomposer.v1.ComposeServerX509CARequest
 	2,  // 21: spire.plugin.server.credentialcomposer.v1.CredentialComposer.ComposeServerX509SVID:input_type -> spire.plugin.server.credentialcomposer.v1.ComposeServerX509SVIDRequest
 	4,  // 22: spire.plugin.server.credentialcomposer.v1.CredentialComposer.ComposeAgentX509SVID:input_type -> spire.plugin.server.credentialcomposer.v1.ComposeAgentX509SVIDRequest
