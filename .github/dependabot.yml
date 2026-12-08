@@ -1,0 +1,11 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # Wait for new action releases to age before opening update PRs, so
+    # that a compromised release has a window to be detected and reported
+    # before it is proposed for review.
+    cooldown:
+      default-days: 7
