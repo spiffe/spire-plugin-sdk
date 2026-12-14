@@ -36,11 +36,16 @@ There are three types of interfaces:
 | ------ | --------  | ----------- | ----------- |
 | BundlePublisher | [v1](proto/spire/plugin/server/bundlepublisher/v1/bundlepublisher.proto) | Publishes a trust bundle to a store.               | [link](templates/server/bundlepublisher) |
 | CredentialComposer | [v1](proto/spire/plugin/server/credentialcomposer/v1/credentialcomposer.proto) | Allows customization of SVID and CA attributes.        | [link](templates/server/credentialcomposer) |
+| ExternalX509SVIDIssuer | [v1](proto/spire/plugin/server/externalx509svidissuer/v1/externalx509svidissuer.proto) | Delegates X.509-SVID issuance to an external CA and streams authority snapshots. | [link](templates/server/externalx509svidissuer) |
 | KeyManager         | [v1](proto/spire/plugin/server/keymanager/v1/keymanager.proto)                 | Manages private keys and performs signing operations.  | [link](templates/server/keymanager)         |
 | NodeAttestor       | [v1](proto/spire/plugin/server/nodeattestor/v1/nodeattestor.proto)             | Performs the server side of the node attestation flow. | [link](templates/server/nodeattestor)       |
 | Notifier           | [v1](proto/spire/plugin/server/notifier/v1/notifier.proto)                     | Notifies external systems of certain SPIRE events.     | [link](templates/server/notifier)           |
 | UpstreamAuthority  | [v1](proto/spire/plugin/server/upstreamauthority/v1/upstreamauthority.proto)   | Plugs SPIRE into an upstream PKI.                      | [link](templates/server/upstreamauthority)  |
 
+
+The ExternalX509SVIDIssuer interface implements the draft proposal in
+[spiffe/spire#7456](https://github.com/spiffe/spire/issues/7456). Its presence in
+the SDK does not enable external issuance in SPIRE; host integration is separate.
 
 ## Services
 
